@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -124,10 +125,28 @@ class TabPFNAPIDetector:
         self.usage.add(op="fit", rows=int(len(X)), cols=int(X.shape[1]), seconds=round(time.time() - t0, 3))
         return self
 
+    MIN_INTERVAL_S = 1.1  # the API allows 60 predict requests per minute
+    MAX_TRIES = 6
+
     def predict_proba(self, X: np.ndarray) -> np.ndarray:
+        wait = self.MIN_INTERVAL_S - (time.time() - getattr(self, "_last_call", 0.0))
+        if wait > 0:
+            time.sleep(wait)
         t0 = time.time()
-        p = self.model.predict_proba(X)[:, 1]
-        dt = time.time() - t0
+        for attempt in range(self.MAX_TRIES):
+            try:
+                p = self.model.predict_proba(X)[:, 1]
+                break
+            except RuntimeError as e:  # rate limit or a transient server error
+                msg = str(e)
+                if attempt == self.MAX_TRIES - 1 or not re.search(r"HTTP (429|5\d\d)", msg):
+                    raise
+                m = re.search(r"Retry in (\d+)s", msg)
+                pause = int(m.group(1)) + 1 if m else 5 * (attempt + 1)
+                self.usage.add(op="retry", attempt=attempt + 1, pause_s=pause, error=msg[:120])
+                time.sleep(pause)
+        self._last_call = time.time()
+        dt = self._last_call - t0
         self.usage.calls += 1
         self.usage.rows += len(X)
         self.usage.seconds += dt

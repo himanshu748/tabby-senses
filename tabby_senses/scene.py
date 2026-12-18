@@ -62,7 +62,7 @@ _WORKSHOP_XML = """
 
 _TARGET = (
     '    <body name="target{i}" mocap="true" pos="0 0 -1">'
-    '<geom type="sphere" size="0.018" rgba="1 0.75 0.1 0.9" contype="0" conaffinity="0"/></body>'
+    '<geom type="sphere" size="0.025" rgba="1 0.75 0.1 0.9" contype="0" conaffinity="0"/></body>'
 )
 
 MAX_TARGETS = 8

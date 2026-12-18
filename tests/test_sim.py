@@ -100,3 +100,25 @@ def test_replay_checks_row_count():
     r = Replay([np.zeros(6)])
     with pytest.raises(ValueError):
         r.predict_proba(np.zeros((12, len(FEATURES))))
+
+
+def test_tabpfn_detector_waits_out_rate_limits(monkeypatch):
+    from tabby_senses import detectors as D
+
+    det = D.TabPFNAPIDetector.__new__(D.TabPFNAPIDetector)
+    det.usage = D.UsageLog()
+    det.MIN_INTERVAL_S = 0.0
+    calls = {"n": 0}
+
+    class Fake:
+        def predict_proba(self, X):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                raise RuntimeError("Fail to call predict: [HTTP 429] Rate limit exceeded. Retry in 0s..")
+            return np.tile([0.3, 0.7], (len(X), 1))
+
+    det.model = Fake()
+    monkeypatch.setattr(D.time, "sleep", lambda s: None)
+    p = det.predict_proba(np.zeros((6, len(FEATURES))))
+    assert np.allclose(p, 0.7) and calls["n"] == 2
+    assert det.usage.events[0]["op"] == "retry"

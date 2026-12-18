@@ -1,1 +1,1 @@
-{"id": "2026-12-18-closed-loop-ctx1024", "mode": "run", "args": "tabpfn --context 1024 --episodes 40", "cap": 1400000, "collect": "--episodes 120"}
+{"id": "2026-12-18-closed-loop-ctx1024-r2", "mode": "run", "args": "tabpfn --context 1024 --episodes 40", "cap": 1400000, "collect": "--episodes 120"}

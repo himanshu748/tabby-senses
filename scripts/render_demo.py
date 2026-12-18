@@ -91,7 +91,7 @@ def overlay(img, title, subtitle, joints_backup, fault_joint, fault_on, err_mm, 
         dr.text((x + 6, y0 + 40), "backup" if joints_backup[j] else "primary", font=_font(12),
                 fill=(220, 220, 220))
     col = (255, 90, 90) if err_mm > 10 else (240, 200, 60) if err_mm > 1 else (120, 230, 140)
-    dr.text((W - 178, 70), f"parcel off by {err_mm:6.1f} mm", font=_font(16), fill=col)
+    dr.text((W - 250, 70), f"parcel off by {err_mm:7.1f} mm", font=_font(16), fill=col)
     if flash:
         dr.rectangle([0, 58, W, 64], fill=(240, 170, 40, 255))
     return np.array(im)
@@ -108,6 +108,7 @@ def main() -> None:
     ap.add_argument("--confirm", type=int, default=2)
     ap.add_argument("--out", type=Path, default=Path("media/demo.mp4"))
     ap.add_argument("--gif", type=Path, default=None)
+    ap.add_argument("--stills", type=Path, default=None, help="folder for a few PNG stills")
     args = ap.parse_args()
 
     eps = make_episodes(args.episodes, seed=args.seed)
@@ -124,7 +125,7 @@ def main() -> None:
     cam = mujoco.MjvCamera()
     cam.type = mujoco.mjtCamera.mjCAMERA_FREE
     cam.lookat[:] = (0.45, 0.0, 0.3)
-    cam.distance, cam.azimuth, cam.elevation = 1.55, 205.0, -18.0
+    cam.distance, cam.azimuth, cam.elevation = 1.6, 30.0, -22.0
     opt = mujoco.MjvOption()
     data = mujoco.MjData(model)
     ghost = mujoco.MjData(model)
@@ -166,6 +167,10 @@ def main() -> None:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     imageio.mimwrite(args.out, frames, fps=FPS, codec="libx264", quality=7, macro_block_size=1)
     print("wrote", args.out, len(frames), "frames")
+    if args.stills:
+        args.stills.mkdir(parents=True, exist_ok=True)
+        for k in np.linspace(0, len(frames) - 1, 6).astype(int):
+            Image.fromarray(frames[k]).save(args.stills / f"frame_{k:04d}.png")
     if args.gif:
         small = [np.array(Image.fromarray(fr).resize((fr.shape[1] // 2, fr.shape[0] // 2))) for fr in frames[::2]]
         imageio.mimwrite(args.gif, small, duration=1000 * 2 / FPS, loop=0)
