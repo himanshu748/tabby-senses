@@ -103,7 +103,9 @@ class RunResult:
     rows: list = field(default_factory=list)  # optional logged feature rows
     labels: list = field(default_factory=list)
     probs: list = field(default_factory=list)
-    qpos_log: np.ndarray | None = None  # (n_eps, T, 6) at render rate
+    qpos_log: np.ndarray | None = None  # (n_eps, T, 6) true joint angles at render rate
+    meas_log: np.ndarray | None = None  # (n_eps, T, 6) what the controller believed
+    backup_log: np.ndarray | None = None  # (n_eps, T, 6) bool, joint running on backup
     detector_calls: int = 0
 
 
@@ -170,6 +172,8 @@ def run(
     err_acc = np.zeros((n, n_targets))
     res = RunResult(mode=mode, reach_err=np.zeros((n, n_targets)), hold_end_t=hold_end_t, switch_t=switch_t)
     qlog = [] if log_qpos_every else None
+    mlog, blog = [], []
+    last_meas = np.tile(start, (n, 1))
     tick = 0
 
     for step in range(total):
@@ -188,6 +192,7 @@ def run(
                     use_backup[i, f.joint] = True
                     switch_t[i, f.joint] = t
             meas = np.where(use_backup[i], backup, primary)
+            last_meas[i] = meas
             raw_vel = (meas - prev_meas[i]) / dt
             vel[i] = (1 - VEL_ALPHA) * vel[i] + VEL_ALPHA * raw_vel
             prev_meas[i] = meas
@@ -213,6 +218,8 @@ def run(
                 err_acc[i, k] += np.linalg.norm(pts - goal_pts[i][k], axis=1).mean()
         if qlog is not None and step % log_qpos_every == 0:
             qlog.append(np.array([d.qpos.copy() for d in datas]))
+            mlog.append(last_meas.copy())
+            blog.append(use_backup.copy())
 
         if (step + 1) % tick_steps == 0 and step + 1 >= LONG:
             t_now = (step + 1) * dt
@@ -244,6 +251,8 @@ def run(
     res.reach_err = err_acc / meas_steps
     if qlog is not None:
         res.qpos_log = np.stack(qlog, axis=1)
+        res.meas_log = np.stack(mlog, axis=1)
+        res.backup_log = np.stack(blog, axis=1)
     return res
 
 
