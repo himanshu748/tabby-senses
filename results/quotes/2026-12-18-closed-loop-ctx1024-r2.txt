@@ -1,0 +1,1 @@
+quote: {"predict_per_tick": 12000, "cache_predict_per_tick": 10000, "ticks": 124, "pricing_version": "tabpfn_v4_2026_11", "total_without_cache": 1488000, "total_with_cache": 1252000}
