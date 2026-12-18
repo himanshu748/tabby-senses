@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+assets/universal_robots_ur5e/_workshop.xml
+/tmp/

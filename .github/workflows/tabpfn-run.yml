@@ -1,0 +1,63 @@
+name: tabpfn-run
+# Paid TabPFN API runs. Triggered by a commit that changes .github/run-request.json:
+#   {"id": "...", "mode": "estimate" | "run", "args": "tabpfn --context 1024 ...", "cap": 2000000}
+on:
+  push:
+    branches: [main]
+    paths: [".github/run-request.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: tabpfn-run
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      TABPFN_TOKEN: ${{ secrets.TABPFN_TOKEN }}
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Read request
+        id: req
+        run: |
+          python - <<'PY'
+          import json, os, shlex
+          r = json.load(open(".github/run-request.json"))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"id={r['id']}\n")
+              f.write(f"mode={r['mode']}\n")
+              f.write(f"args={r['args']}\n")
+              f.write(f"cap={int(r['cap'])}\n")
+              f.write(f"collect={r.get('collect', '--episodes 120')}\n")
+          PY
+      - name: Usage before
+        run: python scripts/usage.py --label "${{ steps.req.outputs.id }} before" --out results/usage_snapshots.jsonl
+      - name: Collect training logs (free, no API)
+        run: python scripts/collect.py ${{ steps.req.outputs.collect }}
+      - name: Quote
+        run: python scripts/evaluate.py ${{ steps.req.outputs.args }} --estimate-only | tee quote.txt
+      - name: Run
+        if: steps.req.outputs.mode == 'run'
+        run: python scripts/evaluate.py ${{ steps.req.outputs.args }} --max-estimated-tokens ${{ steps.req.outputs.cap }}
+      - name: Usage after
+        if: always()
+        run: python scripts/usage.py --label "${{ steps.req.outputs.id }} after" --out results/usage_snapshots.jsonl
+      - name: Commit results
+        if: always()
+        run: |
+          mkdir -p results/quotes
+          cp quote.txt "results/quotes/${{ steps.req.outputs.id }}.txt" || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results
+          git commit -m "results: ${{ steps.req.outputs.id }} (${{ steps.req.outputs.mode }})" || exit 0
+          git pull --rebase origin main
+          git push
