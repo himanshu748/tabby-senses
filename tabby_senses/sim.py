@@ -51,13 +51,23 @@ class Episode:
     spots: np.ndarray  # (n_targets, 3)
 
 
-def make_episodes(n: int, seed: int, healthy_prob: float = 0.25, n_targets: int = 8) -> list[Episode]:
+SCENARIOS = {
+    "mixed": {},
+    # Slow creep: a coupling working loose. Hard to tell from gearbox backlash at first.
+    "creep": {"kinds": ("drift",), "drift_range": (0.001, 0.006), "healthy_prob": 0.2},
+}
+
+
+def make_episodes(n: int, seed: int, healthy_prob: float = 0.25, n_targets: int = 8,
+                  scenario: str = "mixed") -> list[Episode]:
     rng = np.random.default_rng(seed)
+    kw = dict(SCENARIOS[scenario])
+    healthy_prob = kw.pop("healthy_prob", healthy_prob)
     out = []
     for i in range(n):
         order = rng.permutation(len(SHELF_SPOTS))[:n_targets]
         spots = SHELF_SPOTS[order] + rng.uniform(-0.03, 0.03, size=(n_targets, 3)) * np.array([0.5, 1, 0.5])
-        out.append(Episode(seed=int(rng.integers(1 << 31)), fault=sample_fault(rng, healthy_prob), spots=spots))
+        out.append(Episode(seed=int(rng.integers(1 << 31)), fault=sample_fault(rng, healthy_prob, **kw), spots=spots))
     return out
 
 

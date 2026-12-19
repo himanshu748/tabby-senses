@@ -61,6 +61,7 @@ def main() -> None:
     ap.add_argument("--context", type=int, default=1024, help="context rows given to the detector")
     ap.add_argument("--episodes", type=int, default=40)
     ap.add_argument("--seed", type=int, default=200)
+    ap.add_argument("--scenario", default="mixed", choices=["mixed", "creep"])
     ap.add_argument("--tick-steps", type=int, default=50)
     ap.add_argument("--confirm", type=int, default=2)
     ap.add_argument("--out-dir", type=Path, default=Path("results"))
@@ -71,11 +72,11 @@ def main() -> None:
                     help="refuse to run if the quote is above this")
     args = ap.parse_args()
 
-    eps = make_episodes(args.episodes, seed=args.seed)
+    eps = make_episodes(args.episodes, seed=args.seed, scenario=args.scenario)
     ticks = len(tick_times(EPISODE_S, args.tick_steps))
     name = args.mode + (f"-{args.tag}" if args.tag else "")
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    record = {"mode": args.mode, "tag": args.tag, "episodes": args.episodes, "seed": args.seed,
+    record = {"mode": args.mode, "tag": args.tag, "scenario": args.scenario, "episodes": args.episodes, "seed": args.seed,
               "tick_steps": args.tick_steps, "confirm": args.confirm}
 
     detector = None

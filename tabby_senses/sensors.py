@@ -48,15 +48,16 @@ class Fault:
 
 
 def sample_fault(rng: np.random.Generator, healthy_prob: float = 0.25,
-                 onset_range: tuple[float, float] = (1.5, 6.0)) -> Fault:
+                 onset_range: tuple[float, float] = (1.5, 6.0), kinds: tuple[str, ...] = FAULT_KINDS[1:],
+                 drift_range: tuple[float, float] = (0.002, 0.03)) -> Fault:
     if rng.random() < healthy_prob:
         return Fault()
-    kind = str(rng.choice(FAULT_KINDS[1:]))
+    kind = str(rng.choice(kinds))
     joint = int(rng.integers(0, 6))
     onset = float(rng.uniform(*onset_range))
     sign = float(rng.choice([-1.0, 1.0]))
     if kind == "drift":
-        mag = sign * rng.uniform(0.002, 0.03)
+        mag = sign * rng.uniform(*drift_range)
     elif kind == "offset":
         mag = sign * rng.uniform(0.003, 0.05)
     elif kind == "noise":
