@@ -37,16 +37,17 @@ jobs:
               f.write(f"args={r['args']}\n")
               f.write(f"cap={int(r['cap'])}\n")
               f.write(f"collect={r.get('collect', '--episodes 120')}\n")
+              f.write(f"script={r.get('script', 'scripts/evaluate.py')}\n")
           PY
       - name: Usage before
         run: python scripts/usage.py --label "${{ steps.req.outputs.id }} before" --out results/usage_snapshots.jsonl
       - name: Collect training logs (free, no API)
         run: python scripts/collect.py ${{ steps.req.outputs.collect }}
       - name: Quote
-        run: python scripts/evaluate.py ${{ steps.req.outputs.args }} --estimate-only | tee quote.txt
+        run: python ${{ steps.req.outputs.script }} ${{ steps.req.outputs.args }} --estimate-only | tee quote.txt
       - name: Run
         if: steps.req.outputs.mode == 'run'
-        run: python scripts/evaluate.py ${{ steps.req.outputs.args }} --max-estimated-tokens ${{ steps.req.outputs.cap }}
+        run: python ${{ steps.req.outputs.script }} ${{ steps.req.outputs.args }} --max-estimated-tokens ${{ steps.req.outputs.cap }}
       - name: Usage after
         if: always()
         run: python scripts/usage.py --label "${{ steps.req.outputs.id }} after" --out results/usage_snapshots.jsonl

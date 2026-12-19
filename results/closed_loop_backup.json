@@ -1,0 +1,1186 @@
+{
+  "mode": "backup",
+  "tag": "",
+  "scenario": "mixed",
+  "episodes": 40,
+  "seed": 200,
+  "tick_steps": 50,
+  "confirm": 2,
+  "seconds": 10.6,
+  "summary": {
+    "mode": "backup",
+    "episodes": 40,
+    "placements": 320,
+    "mean_err_mm": 8.951,
+    "median_err_mm": 7.343,
+    "p95_err_mm": 22.222,
+    "fine_pct": 5.31,
+    "slot_pct": 63.44,
+    "crash_count": 0,
+    "faults": 31,
+    "faults_caught": 31,
+    "median_delay_s": -4.584,
+    "healthy_arms": 9,
+    "healthy_arms_false_switch": 9,
+    "false_switches_total": 209,
+    "detector_calls": 0,
+    "by_fault": {
+      "drift": {
+        "episodes": 7,
+        "mean_err_mm": 11.939,
+        "caught": 7
+      },
+      "noise": {
+        "episodes": 11,
+        "mean_err_mm": 8.108,
+        "caught": 11
+      },
+      "none": {
+        "episodes": 9,
+        "mean_err_mm": 7.157,
+        "caught": 0
+      },
+      "offset": {
+        "episodes": 4,
+        "mean_err_mm": 10.762,
+        "caught": 4
+      },
+      "stuck": {
+        "episodes": 9,
+        "mean_err_mm": 8.648,
+        "caught": 9
+      }
+    }
+  },
+  "episodes_detail": [
+    {
+      "episode": 0,
+      "fault": "none",
+      "joint": -1,
+      "onset_s": null,
+      "magnitude": 0.0,
+      "errors_mm": [
+        13.076,
+        14.175,
+        12.296,
+        12.684,
+        14.883,
+        15.271,
+        15.985,
+        12.866
+      ],
+      "mean_err_mm": 13.904,
+      "post_fault_mean_mm": null,
+      "caught": false,
+      "delay_s": null,
+      "false_switches": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 1,
+      "fault": "drift",
+      "joint": 2,
+      "onset_s": 2.859,
+      "magnitude": -0.01614,
+      "errors_mm": [
+        12.515,
+        12.885,
+        12.472,
+        15.099,
+        15.186,
+        15.312,
+        15.279,
+        12.955
+      ],
+      "mean_err_mm": 13.963,
+      "post_fault_mean_mm": 14.17,
+      "caught": true,
+      "delay_s": -2.859,
+      "false_switches": [
+        0,
+        1,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 2,
+      "fault": "noise",
+      "joint": 3,
+      "onset_s": 4.124,
+      "magnitude": 0.00372,
+      "errors_mm": [
+        12.763,
+        15.746,
+        16.34,
+        14.458,
+        11.876,
+        14.58,
+        12.117,
+        13.479
+      ],
+      "mean_err_mm": 13.92,
+      "post_fault_mean_mm": 13.808,
+      "caught": true,
+      "delay_s": -4.124,
+      "false_switches": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 3,
+      "fault": "drift",
+      "joint": 0,
+      "onset_s": 5.555,
+      "magnitude": -0.02122,
+      "errors_mm": [
+        4.938,
+        5.67,
+        1.047,
+        1.32,
+        1.1,
+        3.966,
+        3.542,
+        6.603
+      ],
+      "mean_err_mm": 3.523,
+      "post_fault_mean_mm": 3.306,
+      "caught": true,
+      "delay_s": -5.555,
+      "false_switches": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 4,
+      "fault": "none",
+      "joint": -1,
+      "onset_s": null,
+      "magnitude": 0.0,
+      "errors_mm": [
+        3.588,
+        5.183,
+        3.961,
+        5.579,
+        4.965,
+        3.002,
+        3.539,
+        5.832
+      ],
+      "mean_err_mm": 4.456,
+      "post_fault_mean_mm": null,
+      "caught": false,
+      "delay_s": null,
+      "false_switches": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 5,
+      "fault": "stuck",
+      "joint": 3,
+      "onset_s": 2.764,
+      "magnitude": 0.0,
+      "errors_mm": [
+        22.216,
+        26.266,
+        22.92,
+        26.437,
+        26.119,
+        23.914,
+        22.029,
+        27.907
+      ],
+      "mean_err_mm": 24.726,
+      "post_fault_mean_mm": 25.085,
+      "caught": true,
+      "delay_s": -2.764,
+      "false_switches": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 6,
+      "fault": "stuck",
+      "joint": 5,
+      "onset_s": 4.984,
+      "magnitude": 0.0,
+      "errors_mm": [
+        5.192,
+        5.77,
+        8.207,
+        6.84,
+        4.615,
+        7.179,
+        7.659,
+        4.25
+      ],
+      "mean_err_mm": 6.214,
+      "post_fault_mean_mm": 6.109,
+      "caught": true,
+      "delay_s": -4.984,
+      "false_switches": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "episode": 7,
+      "fault": "none",
+      "joint": -1,
+      "onset_s": null,
+      "magnitude": 0.0,
+      "errors_mm": [
+        2.607,
+        3.059,
+        4.362,
+        2.924,
+        5.214,
+        4.882,
+        4.92,
+        3.208
+      ],
+      "mean_err_mm": 3.897,
+      "post_fault_mean_mm": null,
+      "caught": false,
+      "delay_s": null,
+      "false_switches": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 8,
+      "fault": "noise",
+      "joint": 0,
+      "onset_s": 5.43,
+      "magnitude": 0.01389,
+      "errors_mm": [
+        1.214,
+        0.872,
+        0.947,
+        1.098,
+        0.914,
+        0.952,
+        1.088,
+        1.28
+      ],
+      "mean_err_mm": 1.046,
+      "post_fault_mean_mm": 1.066,
+      "caught": true,
+      "delay_s": -5.43,
+      "false_switches": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 9,
+      "fault": "none",
+      "joint": -1,
+      "onset_s": null,
+      "magnitude": 0.0,
+      "errors_mm": [
+        1.056,
+        1.28,
+        1.295,
+        1.238,
+        1.081,
+        1.071,
+        1.27,
+        1.133
+      ],
+      "mean_err_mm": 1.178,
+      "post_fault_mean_mm": null,
+      "caught": false,
+      "delay_s": null,
+      "false_switches": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 10,
+      "fault": "drift",
+      "joint": 0,
+      "onset_s": 2.05,
+      "magnitude": -0.00248,
+      "errors_mm": [
+        11.158,
+        14.854,
+        8.562,
+        12.579,
+        8.162,
+        10.975,
+        10.908,
+        13.47
+      ],
+      "mean_err_mm": 11.334,
+      "post_fault_mean_mm": 11.359,
+      "caught": true,
+      "delay_s": -2.05,
+      "false_switches": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 11,
+      "fault": "drift",
+      "joint": 1,
+      "onset_s": 4.584,
+      "magnitude": 0.01415,
+      "errors_mm": [
+        1.424,
+        1.278,
+        1.283,
+        1.677,
+        1.556,
+        2.075,
+        1.701,
+        2.015
+      ],
+      "mean_err_mm": 1.626,
+      "post_fault_mean_mm": 1.718,
+      "caught": true,
+      "delay_s": -4.584,
+      "false_switches": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 12,
+      "fault": "stuck",
+      "joint": 5,
+      "onset_s": 2.734,
+      "magnitude": 0.0,
+      "errors_mm": [
+        4.73,
+        6.237,
+        6.411,
+        5.133,
+        4.713,
+        4.83,
+        6.172,
+        7.113
+      ],
+      "mean_err_mm": 5.667,
+      "post_fault_mean_mm": 5.801,
+      "caught": true,
+      "delay_s": -2.734,
+      "false_switches": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "episode": 13,
+      "fault": "none",
+      "joint": -1,
+      "onset_s": null,
+      "magnitude": 0.0,
+      "errors_mm": [
+        14.425,
+        12.574,
+        12.733,
+        15.814,
+        15.242,
+        12.632,
+        16.751,
+        13.289
+      ],
+      "mean_err_mm": 14.183,
+      "post_fault_mean_mm": null,
+      "caught": false,
+      "delay_s": null,
+      "false_switches": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 14,
+      "fault": "drift",
+      "joint": 0,
+      "onset_s": 5.023,
+      "magnitude": 0.01536,
+      "errors_mm": [
+        19.602,
+        21.401,
+        21.409,
+        22.338,
+        24.434,
+        21.319,
+        20.932,
+        21.5
+      ],
+      "mean_err_mm": 21.617,
+      "post_fault_mean_mm": 22.105,
+      "caught": true,
+      "delay_s": -5.023,
+      "false_switches": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 15,
+      "fault": "stuck",
+      "joint": 4,
+      "onset_s": 1.856,
+      "magnitude": 0.0,
+      "errors_mm": [
+        6.888,
+        5.399,
+        7.085,
+        7.406,
+        5.615,
+        5.14,
+        7.062,
+        5.116
+      ],
+      "mean_err_mm": 6.214,
+      "post_fault_mean_mm": 6.117,
+      "caught": true,
+      "delay_s": -1.856,
+      "false_switches": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "episode": 16,
+      "fault": "noise",
+      "joint": 0,
+      "onset_s": 5.803,
+      "magnitude": 0.0097,
+      "errors_mm": [
+        6.949,
+        7.285,
+        8.715,
+        8.264,
+        8.559,
+        6.615,
+        6.997,
+        8.63
+      ],
+      "mean_err_mm": 7.752,
+      "post_fault_mean_mm": 7.813,
+      "caught": true,
+      "delay_s": -5.803,
+      "false_switches": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 17,
+      "fault": "drift",
+      "joint": 1,
+      "onset_s": 5.366,
+      "magnitude": 0.02869,
+      "errors_mm": [
+        7.154,
+        4.902,
+        9.704,
+        4.882,
+        4.545,
+        4.869,
+        8.167,
+        7.013
+      ],
+      "mean_err_mm": 6.404,
+      "post_fault_mean_mm": 5.895,
+      "caught": true,
+      "delay_s": -5.366,
+      "false_switches": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 18,
+      "fault": "offset",
+      "joint": 1,
+      "onset_s": 5.532,
+      "magnitude": 0.03165,
+      "errors_mm": [
+        18.252,
+        13.918,
+        22.505,
+        14.519,
+        18.882,
+        18.219,
+        17.887,
+        21.662
+      ],
+      "mean_err_mm": 18.231,
+      "post_fault_mean_mm": 18.234,
+      "caught": true,
+      "delay_s": -5.532,
+      "false_switches": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 19,
+      "fault": "none",
+      "joint": -1,
+      "onset_s": null,
+      "magnitude": 0.0,
+      "errors_mm": [
+        6.308,
+        8.123,
+        8.624,
+        6.035,
+        6.299,
+        8.0,
+        8.001,
+        5.38
+      ],
+      "mean_err_mm": 7.096,
+      "post_fault_mean_mm": null,
+      "caught": false,
+      "delay_s": null,
+      "false_switches": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 20,
+      "fault": "stuck",
+      "joint": 0,
+      "onset_s": 2.912,
+      "magnitude": 0.0,
+      "errors_mm": [
+        19.408,
+        17.282,
+        20.229,
+        16.79,
+        15.932,
+        20.374,
+        18.552,
+        16.437
+      ],
+      "mean_err_mm": 18.125,
+      "post_fault_mean_mm": 17.942,
+      "caught": true,
+      "delay_s": -2.912,
+      "false_switches": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 21,
+      "fault": "noise",
+      "joint": 2,
+      "onset_s": 2.516,
+      "magnitude": 0.00964,
+      "errors_mm": [
+        4.936,
+        7.519,
+        5.127,
+        6.874,
+        4.867,
+        6.638,
+        6.985,
+        4.56
+      ],
+      "mean_err_mm": 5.938,
+      "post_fault_mean_mm": 6.081,
+      "caught": true,
+      "delay_s": -2.516,
+      "false_switches": [
+        0,
+        1,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 22,
+      "fault": "offset",
+      "joint": 5,
+      "onset_s": 4.671,
+      "magnitude": -0.01866,
+      "errors_mm": [
+        11.948,
+        12.097,
+        12.432,
+        11.947,
+        10.496,
+        9.669,
+        9.316,
+        9.765
+      ],
+      "mean_err_mm": 10.959,
+      "post_fault_mean_mm": 10.604,
+      "caught": true,
+      "delay_s": -4.671,
+      "false_switches": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "episode": 23,
+      "fault": "stuck",
+      "joint": 3,
+      "onset_s": 4.942,
+      "magnitude": 0.0,
+      "errors_mm": [
+        1.567,
+        2.369,
+        3.878,
+        2.386,
+        3.92,
+        3.539,
+        1.816,
+        3.941
+      ],
+      "mean_err_mm": 2.927,
+      "post_fault_mean_mm": 3.12,
+      "caught": true,
+      "delay_s": -4.942,
+      "false_switches": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 24,
+      "fault": "noise",
+      "joint": 5,
+      "onset_s": 5.586,
+      "magnitude": 0.00804,
+      "errors_mm": [
+        17.917,
+        19.195,
+        16.181,
+        17.784,
+        17.609,
+        16.897,
+        18.089,
+        18.452
+      ],
+      "mean_err_mm": 17.766,
+      "post_fault_mean_mm": 17.766,
+      "caught": true,
+      "delay_s": -5.586,
+      "false_switches": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "episode": 25,
+      "fault": "none",
+      "joint": -1,
+      "onset_s": null,
+      "magnitude": 0.0,
+      "errors_mm": [
+        12.397,
+        12.333,
+        12.307,
+        11.656,
+        11.801,
+        12.785,
+        13.194,
+        12.231
+      ],
+      "mean_err_mm": 12.338,
+      "post_fault_mean_mm": null,
+      "caught": false,
+      "delay_s": null,
+      "false_switches": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 26,
+      "fault": "offset",
+      "joint": 3,
+      "onset_s": 3.379,
+      "magnitude": 0.03397,
+      "errors_mm": [
+        13.786,
+        10.896,
+        12.022,
+        10.641,
+        14.315,
+        10.408,
+        13.617,
+        16.452
+      ],
+      "mean_err_mm": 12.767,
+      "post_fault_mean_mm": 12.909,
+      "caught": true,
+      "delay_s": -3.379,
+      "false_switches": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 27,
+      "fault": "noise",
+      "joint": 0,
+      "onset_s": 3.805,
+      "magnitude": 0.00361,
+      "errors_mm": [
+        0.928,
+        0.875,
+        1.068,
+        1.075,
+        0.872,
+        0.92,
+        1.101,
+        1.083
+      ],
+      "mean_err_mm": 0.99,
+      "post_fault_mean_mm": 1.02,
+      "caught": true,
+      "delay_s": -3.805,
+      "false_switches": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 28,
+      "fault": "none",
+      "joint": -1,
+      "onset_s": null,
+      "magnitude": 0.0,
+      "errors_mm": [
+        0.995,
+        1.108,
+        1.151,
+        0.973,
+        1.029,
+        0.957,
+        1.176,
+        1.153
+      ],
+      "mean_err_mm": 1.068,
+      "post_fault_mean_mm": null,
+      "caught": false,
+      "delay_s": null,
+      "false_switches": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 29,
+      "fault": "noise",
+      "joint": 0,
+      "onset_s": 2.576,
+      "magnitude": 0.01697,
+      "errors_mm": [
+        4.89,
+        9.801,
+        5.1,
+        8.298,
+        7.913,
+        7.769,
+        10.843,
+        8.398
+      ],
+      "mean_err_mm": 7.877,
+      "post_fault_mean_mm": 8.303,
+      "caught": true,
+      "delay_s": -2.576,
+      "false_switches": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 30,
+      "fault": "stuck",
+      "joint": 2,
+      "onset_s": 3.895,
+      "magnitude": 0.0,
+      "errors_mm": [
+        0.847,
+        1.106,
+        1.09,
+        0.915,
+        1.053,
+        0.831,
+        1.103,
+        0.832
+      ],
+      "mean_err_mm": 0.972,
+      "post_fault_mean_mm": 0.97,
+      "caught": true,
+      "delay_s": -3.895,
+      "false_switches": [
+        0,
+        1,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 31,
+      "fault": "stuck",
+      "joint": 1,
+      "onset_s": 5.271,
+      "magnitude": 0.0,
+      "errors_mm": [
+        3.47,
+        3.43,
+        5.751,
+        3.419,
+        4.126,
+        5.806,
+        5.157,
+        5.711
+      ],
+      "mean_err_mm": 4.609,
+      "post_fault_mean_mm": 4.844,
+      "caught": true,
+      "delay_s": -5.271,
+      "false_switches": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 32,
+      "fault": "drift",
+      "joint": 1,
+      "onset_s": 4.727,
+      "magnitude": -0.02487,
+      "errors_mm": [
+        27.473,
+        23.024,
+        22.185,
+        25.33,
+        24.175,
+        22.611,
+        25.657,
+        30.406
+      ],
+      "mean_err_mm": 25.108,
+      "post_fault_mean_mm": 25.061,
+      "caught": true,
+      "delay_s": -4.727,
+      "false_switches": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 33,
+      "fault": "noise",
+      "joint": 5,
+      "onset_s": 5.576,
+      "magnitude": 0.00457,
+      "errors_mm": [
+        15.368,
+        17.985,
+        15.624,
+        17.4,
+        17.769,
+        15.406,
+        15.307,
+        17.883
+      ],
+      "mean_err_mm": 16.593,
+      "post_fault_mean_mm": 16.753,
+      "caught": true,
+      "delay_s": -5.576,
+      "false_switches": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "episode": 34,
+      "fault": "stuck",
+      "joint": 2,
+      "onset_s": 2.429,
+      "magnitude": 0.0,
+      "errors_mm": [
+        8.843,
+        9.648,
+        7.41,
+        10.273,
+        7.098,
+        7.412,
+        9.516,
+        6.836
+      ],
+      "mean_err_mm": 8.379,
+      "post_fault_mean_mm": 8.313,
+      "caught": true,
+      "delay_s": -2.429,
+      "false_switches": [
+        0,
+        1,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 35,
+      "fault": "noise",
+      "joint": 0,
+      "onset_s": 1.84,
+      "magnitude": 0.00574,
+      "errors_mm": [
+        7.852,
+        6.532,
+        6.571,
+        5.956,
+        6.665,
+        8.295,
+        8.005,
+        8.813
+      ],
+      "mean_err_mm": 7.336,
+      "post_fault_mean_mm": 7.262,
+      "caught": true,
+      "delay_s": -1.84,
+      "false_switches": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 36,
+      "fault": "none",
+      "joint": -1,
+      "onset_s": null,
+      "magnitude": 0.0,
+      "errors_mm": [
+        7.106,
+        7.696,
+        5.164,
+        5.506,
+        7.001,
+        5.455,
+        7.401,
+        5.022
+      ],
+      "mean_err_mm": 6.294,
+      "post_fault_mean_mm": null,
+      "caught": false,
+      "delay_s": null,
+      "false_switches": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 37,
+      "fault": "offset",
+      "joint": 0,
+      "onset_s": 3.15,
+      "magnitude": -0.0436,
+      "errors_mm": [
+        1.315,
+        1.019,
+        1.177,
+        1.051,
+        0.928,
+        1.14,
+        0.93,
+        1.166
+      ],
+      "mean_err_mm": 1.091,
+      "post_fault_mean_mm": 1.059,
+      "caught": true,
+      "delay_s": -3.15,
+      "false_switches": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 38,
+      "fault": "noise",
+      "joint": 1,
+      "onset_s": 5.764,
+      "magnitude": 0.00779,
+      "errors_mm": [
+        8.384,
+        8.14,
+        7.856,
+        8.054,
+        8.357,
+        7.81,
+        8.094,
+        8.496
+      ],
+      "mean_err_mm": 8.149,
+      "post_fault_mean_mm": 8.162,
+      "caught": true,
+      "delay_s": -5.764,
+      "false_switches": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "episode": 39,
+      "fault": "noise",
+      "joint": 0,
+      "onset_s": 5.17,
+      "magnitude": 0.01047,
+      "errors_mm": [
+        1.515,
+        2.096,
+        1.55,
+        1.441,
+        1.411,
+        2.16,
+        2.371,
+        2.012
+      ],
+      "mean_err_mm": 1.82,
+      "post_fault_mean_mm": 1.879,
+      "caught": true,
+      "delay_s": -5.17,
+      "false_switches": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ]
+}
