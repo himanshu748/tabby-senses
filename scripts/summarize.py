@@ -113,11 +113,54 @@ def fine_bars(ax, scenario: str, title: str):
     style(ax)
 
 
+def few_shot(path: Path = R / "sample_efficiency.json") -> str | None:
+    if not path.exists():
+        return None
+    d = json.loads(path.read_text())
+    series = {"tabpfn": ("TabPFN", "#257de0"), "lightgbm": ("LightGBM", "#f47230"),
+              "threshold": ("Residual threshold", "#00b894")}
+    rows = d["results"]
+    sizes = sorted({r["context"] for r in rows})
+    fig, ax = plt.subplots(figsize=(8.2, 4.4))
+    table_lines = ["| Logged rows | " + " | ".join(series[k][0] for k in series) + " |",
+                   "|---:|" + "---:|" * len(series)]
+    means = {}
+    for key, (label, col) in series.items():
+        m = [float(np.mean([r["f1"] for r in rows if r["detector"] == key and r["context"] == n])) for n in sizes]
+        means[key] = m
+        ax.plot(sizes, m, color=col, linewidth=2, marker="o", markersize=8, markeredgecolor="white",
+                markeredgewidth=2, zorder=3, label=label)
+    for i, n in enumerate(sizes):
+        table_lines.append(f"| {n} | " + " | ".join(f"{means[k][i]:.3f}" for k in series) + " |")
+    ax.set_xscale("log", base=2)
+    ax.set_xticks(sizes, [str(n) for n in sizes])
+    ax.set_xlim(sizes[0] * 0.8, sizes[-1] * 1.25)
+    ax.set_ylim(0.75, 1.005)
+    ax.annotate(f"LightGBM at {sizes[0]} rows: F1 {means['lightgbm'][0]:.2f}\n(calls every row healthy)",
+                xy=(sizes[0], 0.75), xytext=(sizes[0] * 1.25, 0.80), fontsize=9.5, color=DARK,
+                arrowprops=dict(arrowstyle="->", color=MID, lw=1))
+    ax.legend(loc="lower right", frameon=False, fontsize=10)
+    ax.set_xlabel("labelled sensor rows the detector gets (log scale)", color=MID, fontsize=10)
+    ax.set_ylabel("F1 on 3,000 rows from unseen arms", color=MID, fontsize=10)
+    ax.set_title("How many logged rows does each detector need?", loc="left", fontsize=12.5,
+                 color=DARK, fontweight="bold")
+    style(ax)
+    ax.grid(axis="y", color="#eeeeee", linewidth=0.8)
+    fig.tight_layout()
+    fig.savefig("media/few_shot.png", dpi=150, facecolor="white")
+    print("wrote media/few_shot.png")
+    return "\n".join(table_lines)
+
+
 def main() -> None:
     md = ["# Results", "", "Placement error is the mean distance of the two parcel ends from where they should be, "
           "measured at the end of each 0.6 s hold. 8 parcels per arm.", "",
           "## Mixed faults (40 arms: 31 faulty, 9 healthy; drift, offset, stuck, noise)", "", table("mixed"), "",
           "## Slow creep (30 arms: 22 with a 1-6 mrad/s drift, 8 healthy)", "", table("creep"), ""]
+    fs = few_shot()
+    if fs:
+        md += ["## Few-shot (offline): F1 by number of logged rows, mean of 3 draws", "",
+               "Test set: 3,000 rows (900 faulty) from 30 arms the detectors never saw (seed 300).", "", fs, ""]
     Path("results/summary.md").write_text("\n".join(md))
     print("\n".join(md))
 
