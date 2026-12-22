@@ -14,7 +14,14 @@ from pathlib import Path
 import numpy as np
 from sklearn.metrics import average_precision_score, f1_score, roc_auc_score
 
-from tabby_senses.detectors import LightGBMDetector, ResidualThreshold, TabPFNAPIDetector, context_sample
+from tabby_senses.detectors import (
+    LightGBMDetector,
+    LogisticDetector,
+    RandomForestDetector,
+    ResidualThreshold,
+    TabPFNAPIDetector,
+    context_sample,
+)
 from tabby_senses.sim import make_episodes, run
 
 
@@ -65,6 +72,10 @@ def main() -> None:
                     det = ResidualThreshold().fit(Xc, yc)
                 elif name == "lightgbm":
                     det = LightGBMDetector(seed=seed).fit(Xc, yc)
+                elif name == "random_forest":
+                    det = RandomForestDetector(seed=seed).fit(Xc, yc)
+                elif name == "logistic":
+                    det = LogisticDetector(seed=seed).fit(Xc, yc)
                 elif name == "tabpfn":
                     det = TabPFNAPIDetector(usage_path=Path("results/usage_log.jsonl"))
                     det.model.fit_mode = "fit_preprocessors"

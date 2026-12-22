@@ -22,10 +22,14 @@ MODES = [
     ("backup", "Always backup"),
     ("threshold", "Residual threshold"),
     ("lightgbm", "LightGBM"),
+    ("random_forest", "Random forest"),
+    ("logistic", "Logistic regression"),
     ("tabpfn", "TabPFN (Tabby Senses)"),
     ("oracle", "Oracle (instant swap)"),
 ]
-DETECTORS = [("threshold", "Residual threshold"), ("lightgbm", "LightGBM"), ("tabpfn", "TabPFN")]
+DETECTORS = [("threshold", "Residual threshold"), ("random_forest", "Random forest"), ("lightgbm", "LightGBM"),
+             ("tabpfn", "TabPFN")]
+CHART_SKIP = {"logistic"}  # in the tables; too weak to read on the charts
 
 
 def load(mode: str, scenario: str) -> dict | None:
@@ -45,7 +49,7 @@ def table(scenario: str) -> str:
             continue
         s = d["summary"]
         caught = f"{s['faults_caught']}/{s['faults']}" if mode not in ("primary", "backup") else "-"
-        delay = s["median_delay_s"] if mode not in ("primary", "backup", "oracle") else "-"
+        delay = s["median_delay_s"] if mode not in ("primary", "backup", "oracle") and s["median_delay_s"] is not None else "-"
         wrong = s["false_switches_total"] if mode not in ("backup",) else "all joints"
         name = f"**{label}**" if mode == "tabpfn" else label
         lines.append(
@@ -94,7 +98,7 @@ def fine_bars(ax, scenario: str, title: str):
     labels, vals, crashes, cols = [], [], [], []
     for mode, label in MODES:
         d = load(mode, scenario)
-        if d is None:
+        if d is None or mode in CHART_SKIP:
             continue
         labels.append(label)
         vals.append(d["summary"]["fine_pct"])
@@ -118,27 +122,31 @@ def few_shot(path: Path = R / "sample_efficiency.json") -> str | None:
         return None
     d = json.loads(path.read_text())
     series = {"tabpfn": ("TabPFN", "#257de0"), "lightgbm": ("LightGBM", "#f47230"),
-              "threshold": ("Residual threshold", "#00b894")}
+              "threshold": ("Residual threshold", "#00b894"), "random_forest": ("Random forest", "#f2a600")}
+    table_only = {"logistic": "Logistic regression"}
     rows = d["results"]
     sizes = sorted({r["context"] for r in rows})
     fig, ax = plt.subplots(figsize=(8.2, 4.4))
-    table_lines = ["| Logged rows | " + " | ".join(series[k][0] for k in series) + " |",
-                   "|---:|" + "---:|" * len(series)]
+    cols = list(series) + [k for k in table_only if any(r["detector"] == k for r in rows)]
+    names = {**{k: v[0] for k, v in series.items()}, **table_only}
+    table_lines = ["| Logged rows | " + " | ".join(names[k] for k in cols) + " |",
+                   "|---:|" + "---:|" * len(cols)]
     means = {}
+    for key in table_only:
+        if key in cols:
+            means[key] = [float(np.mean([r["f1"] for r in rows if r["detector"] == key and r["context"] == n]))
+                          for n in sizes]
     for key, (label, col) in series.items():
         m = [float(np.mean([r["f1"] for r in rows if r["detector"] == key and r["context"] == n])) for n in sizes]
         means[key] = m
         ax.plot(sizes, m, color=col, linewidth=2, marker="o", markersize=8, markeredgecolor="white",
                 markeredgewidth=2, zorder=3, label=label)
     for i, n in enumerate(sizes):
-        table_lines.append(f"| {n} | " + " | ".join(f"{means[k][i]:.3f}" for k in series) + " |")
+        table_lines.append(f"| {n} | " + " | ".join(f"{means[k][i]:.3f}" for k in cols) + " |")
     ax.set_xscale("log", base=2)
     ax.set_xticks(sizes, [str(n) for n in sizes])
     ax.set_xlim(sizes[0] * 0.8, sizes[-1] * 1.25)
-    ax.set_ylim(0.75, 1.005)
-    ax.annotate(f"LightGBM at {sizes[0]} rows: F1 {means['lightgbm'][0]:.2f}\n(calls every row healthy)",
-                xy=(sizes[0], 0.75), xytext=(sizes[0] * 1.25, 0.80), fontsize=9.5, color=DARK,
-                arrowprops=dict(arrowstyle="->", color=MID, lw=1))
+    ax.set_ylim(0.8, 1.005)
     ax.legend(loc="lower right", frameon=False, fontsize=10)
     ax.set_xlabel("labelled sensor rows the detector gets (log scale)", color=MID, fontsize=10)
     ax.set_ylabel("F1 on 3,000 rows from unseen arms", color=MID, fontsize=10)
@@ -164,7 +172,7 @@ def main() -> None:
     Path("results/summary.md").write_text("\n".join(md))
     print("\n".join(md))
 
-    fig, axes = plt.subplots(1, 3, figsize=(17, 4.6), gridspec_kw={"width_ratios": [1.15, 1.0, 1.0]})
+    fig, axes = plt.subplots(1, 3, figsize=(17, 5.0), gridspec_kw={"width_ratios": [1.15, 1.0, 1.0]})
     fine_bars(axes[0], "creep", "Slow creep, 30 arms: placement")
     strip(axes[1], "creep", "Slow creep: time to swap the encoder")
     strip(axes[2], "mixed", "Mixed faults, 40 arms: time to swap")

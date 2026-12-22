@@ -4,7 +4,7 @@ Modes:
   primary   trust the primary encoders (no detector)
   backup    always run on the backup encoders
   oracle    switch the faulty joint the instant its fault starts
-  threshold | lightgbm | tabpfn | tabpfn-local   detector in the loop
+  threshold | lightgbm | random_forest | logistic | tabpfn | tabpfn-local   detector in the loop
   replay    re-run with TabPFN probabilities recorded earlier (no API calls)
 """
 
@@ -19,6 +19,8 @@ import numpy as np
 
 from tabby_senses.detectors import (
     LightGBMDetector,
+    LogisticDetector,
+    RandomForestDetector,
     Replay,
     ResidualThreshold,
     TabPFNAPIDetector,
@@ -89,6 +91,10 @@ def main() -> None:
             record["thresholds"] = {"res_long": float(detector.t_res), "p_jump": float(detector.t_jump)}
         elif args.mode == "lightgbm":
             detector = LightGBMDetector(seed=args.seed).fit(Xc, yc)
+        elif args.mode == "random_forest":
+            detector = RandomForestDetector(seed=args.seed).fit(Xc, yc)
+        elif args.mode == "logistic":
+            detector = LogisticDetector(seed=args.seed).fit(Xc, yc)
         elif args.mode == "tabpfn":
             q = quote(len(yc), Xc.shape[1], args.episodes * 6, ticks)
             record["quote"] = q

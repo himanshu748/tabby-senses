@@ -122,3 +122,16 @@ def test_tabpfn_detector_waits_out_rate_limits(monkeypatch):
     p = det.predict_proba(np.zeros((6, len(FEATURES))))
     assert np.allclose(p, 0.7) and calls["n"] == 2
     assert det.usage.events[0]["op"] == "retry"
+
+
+def test_lightgbm_can_split_a_tiny_context():
+    rng = np.random.default_rng(0)
+    X = rng.normal(size=(32, len(FEATURES)))
+    X[:, 0] = np.arange(32) % 6
+    y = (X[:, 2] > 0).astype(int)
+    det = LightGBMDetector().fit(X, y)
+    assert det.min_child_samples == 2
+    trees = det.model.booster_.dump_model()["tree_info"]
+    assert any(t["num_leaves"] > 1 for t in trees)
+    big = LightGBMDetector().fit(np.tile(X, (32, 1)), np.tile(y, 32))
+    assert big.min_child_samples == 20

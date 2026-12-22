@@ -14,14 +14,14 @@ Full explainer video (53 s): [`media/tabby_senses.mp4`](media/tabby_senses.mp4)
 
 ## Headline numbers (measured, all in `results/`)
 
-| | Trust the encoder | Residual threshold | LightGBM | **TabPFN** | Oracle (instant swap) |
-|---|---:|---:|---:|---:|---:|
-| **Slow creep** (30 arms): median time to swap | never | 2.14 s | 1.01 s | **0.35 s** | 0 s |
-| Slow creep: parcels within 1 mm | 54% | 90% | 87% | **96%** | 95% |
-| **Mixed faults** (40 arms): faults caught | 0 / 31 | 31 / 31 | 31 / 31 | **31 / 31** | 31 / 31 |
-| Mixed faults: median time to swap | never | 0.23 s | 0.21 s | **0.18 s** | 0 s |
-| Mixed faults: parcels off by more than 5 cm | 58 | 0 | 0 | **0** | 0 |
-| Few-shot: F1 with only **32** logged rows | | 0.969 | 0.000 | **0.976** | |
+| | Trust the encoder | Residual threshold | Random forest | LightGBM | **TabPFN** | Oracle (instant swap) |
+|---|---:|---:|---:|---:|---:|---:|
+| **Slow creep** (30 arms): median time to swap | never | 2.14 s | 1.56 s | 1.01 s | **0.35 s** | 0 s |
+| Slow creep: parcels within 1 mm | 54% | 90% | 90% | 87% | **96%** | 95% |
+| **Mixed faults** (40 arms): faults caught | 0 / 31 | 31 / 31 | 31 / 31 | 31 / 31 | **31 / 31** | 31 / 31 |
+| Mixed faults: median time to swap | never | 0.23 s | 0.20 s | 0.21 s | **0.18 s** | 0 s |
+| Mixed faults: parcels off by more than 5 cm | 58 | 0 | 0 | 0 | **0** | 0 |
+| Few-shot: F1 with only **32** logged rows | | 0.969 | 0.852 | 0.895 | **0.976** | |
 
 ![Results](media/results.png)
 
@@ -50,31 +50,31 @@ flowchart LR
 - **Faults on the primary**, one joint, starting at a random time: `drift` (2 to 30 mrad/s), `offset` (3 to 50 mrad), `stuck`, `noise` (2 to 20 mrad). 25% of arms stay healthy, so false alarms cost something.
 - **Detector input** (`tabby_senses/features.py`). One row per joint per tick: the primary minus backup residual over 0.1 s and 0.5 s, its spread and slope, commanded torque (which explains backlash), primary jumps and spread, primary, backup and planned velocities, and tracking error. 14 columns, with the joint index as a categorical feature.
 - **TabPFN in the loop** (`tabby_senses/detectors.py`). The 1,024 context rows are drawn from 120 logged runs of arms that trusted their primaries. They are uploaded once (`fit_mode="fit_with_cache"`). Every 0.1 s of sim time, all arms × 6 joints go out in **one** `predict_proba` call (the duckpfn trick from the starter kit). No training, no tuning, no threshold search.
-- **Baselines** get the same 1,024 rows: a residual threshold (two thresholds tuned on those rows for best F1) and LightGBM (300 trees). Plus three references: trust the primary, always run on backups, and an oracle that swaps the faulty joint the instant its fault starts.
+- **Baselines** get the same 1,024 rows: a residual threshold (two thresholds tuned on those rows for best F1), LightGBM (300 trees; the rows-per-leaf minimum scales as n/16 between 2 and 20, because LightGBM's default of 20 cannot split a 32-row context at all), a random forest (500 trees) and a logistic regression. Plus three references: trust the primary, always run on backups, and an oracle that swaps the faulty joint the instant its fault starts.
 
 ## Results
 
 Full tables are in [`results/summary.md`](results/summary.md) and per-arm detail is in `results/closed_loop_*.json`.
 
-**Slow creep** (30 arms, a 1 to 6 mrad/s drift on one joint in 22 of them). This is the case that matters for parcels: a creep looks like backlash at first, and every second it goes unnoticed the parcel lands further off. TabPFN swaps a median **0.35 s** after the creep starts, against 2.14 s for the threshold and 1.01 s for LightGBM. It places **95.8%** of parcels within 1 mm, which matches the instant-swap oracle (95.4%), with **no wrong swaps**.
+**Slow creep** (30 arms, a 1 to 6 mrad/s drift on one joint in 22 of them). This is the case that matters for parcels: a creep looks like backlash at first, and every second it goes unnoticed the parcel lands further off. TabPFN swaps a median **0.35 s** after the creep starts, against 2.14 s for the threshold, 1.56 s for the random forest and 1.01 s for LightGBM. It places **95.8%** of parcels within 1 mm, which matches the instant-swap oracle (95.4%), with **no wrong swaps**.
 
 ![Slow creep on the elbow](media/elbow_creep.gif)
 
 *Same elbow creep, three controllers. TabPFN swaps after 0.37 s, the threshold after 3.5 s. Meanwhile the threshold's arm places two parcels 2.7 and 7.2 mm off.*
 
-**Mixed faults** (40 arms, all four fault types). Every detector catches all 31 faults, and TabPFN is the fastest (median 0.18 s). Trusting the encoder leaves 58 parcels more than 5 cm off; with any detector there are none. In this set the mean placement error of TabPFN (1.53 mm) is no better than LightGBM (1.19 mm), the threshold (1.40 mm) or the oracle (1.25 mm). Once every fault is caught within a fraction of a second, what is left is the backup encoder's own gearbox error, which depends on the arm. TabPFN also made one wrong swap (arm 38, a noisy lift encoder, where it also swapped the elbow).
+**Mixed faults** (40 arms, all four fault types). The threshold, random forest, LightGBM and TabPFN all catch all 31 faults, and TabPFN is the fastest (median 0.18 s). Trusting the encoder leaves 58 parcels more than 5 cm off; with any of those four there are none. In this set the mean placement error of TabPFN (1.53 mm) is no better than the random forest (1.16 mm), LightGBM (1.19 mm), the threshold (1.40 mm) or the oracle (1.25 mm). Once every fault is caught within a fraction of a second, what is left is the backup encoder's own gearbox error, which depends on the arm. TabPFN also made one wrong swap (arm 38, a noisy lift encoder, where it also swapped the elbow).
 
-**Few-shot** (offline). This scores how many logged rows each detector needs, on 3,000 rows from 30 arms none of them saw, averaged over 3 draws of the context. TabPFN reaches F1 **0.976 with just 32 rows**, where LightGBM predicts "healthy" for everything (F1 0.00) and needs about 256 rows to catch up. That is Pine's real situation with a new arm and a handful of fault logs.
+**Few-shot** (offline). This scores how many logged rows each detector needs, on 3,000 rows from 30 arms none of them saw, averaged over 3 draws of the context. TabPFN reaches F1 **0.976 with just 32 rows** and 0.988 with 64. With 32 rows LightGBM gets 0.895 and the random forest 0.852, and they need roughly 256 rows to come within 0.02 of TabPFN. The hand-tuned threshold is strong from the start (0.969) but stays flat around 0.95 to 0.97. That is Pine's real situation with a new arm and a handful of fault logs. Logistic regression stays near 0.5 at every size, because a linear model on signed residuals cannot express "too far in either direction".
 
 ![Few-shot](media/few_shot.png)
 
-| Logged rows | TabPFN | LightGBM | Residual threshold |
-|---:|---:|---:|---:|
-| 32 | **0.976** | 0.000 | 0.969 |
-| 64 | **0.988** | 0.791 | 0.951 |
-| 128 | **0.984** | 0.929 | 0.958 |
-| 256 | **0.992** | 0.972 | 0.965 |
-| 1024 | **0.996** | 0.989 | 0.957 |
+| Logged rows | TabPFN | LightGBM | Random forest | Residual threshold | Logistic regression |
+|---:|---:|---:|---:|---:|---:|
+| 32 | **0.976** | 0.895 | 0.852 | 0.969 | 0.492 |
+| 64 | **0.988** | 0.936 | 0.918 | 0.951 | 0.473 |
+| 128 | **0.984** | 0.946 | 0.970 | 0.958 | 0.522 |
+| 256 | **0.992** | 0.974 | 0.979 | 0.965 | 0.490 |
+| 1024 | **0.996** | 0.989 | 0.987 | 0.957 | 0.487 |
 
 ## Honest limits
 
@@ -92,11 +92,12 @@ export PYTHONPATH=.
 python scripts/collect.py                       # 120 logged runs -> data/train_rows.npz (free, ~35 s)
 python scripts/evaluate.py threshold            # baselines are free
 python scripts/evaluate.py lightgbm
+python scripts/evaluate.py random_forest
 python scripts/evaluate.py oracle
 python scripts/evaluate.py tabpfn --estimate-only   # asks the API for a quote, spends nothing
 python scripts/evaluate.py tabpfn               # needs TABPFN_TOKEN (about 1.25M tokens)
 python scripts/evaluate.py tabpfn --scenario creep --episodes 30 --seed 400 --tag creep
-python scripts/sample_efficiency.py tabpfn,lightgbm,threshold
+python scripts/sample_efficiency.py tabpfn,lightgbm,random_forest,logistic,threshold
 python scripts/summarize.py                     # tables + figures
 ```
 

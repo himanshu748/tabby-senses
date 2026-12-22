@@ -8,7 +8,7 @@
   "confirm": 2,
   "context": 1024,
   "context_faulty": 410,
-  "seconds": 8.8,
+  "seconds": 12.3,
   "summary": {
     "mode": "lightgbm-creep",
     "episodes": 30,

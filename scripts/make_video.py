@@ -89,14 +89,14 @@ def main() -> None:
                    "The elbow reading drifts 4 mrad/s, close to gearbox backlash. "
                    "TabPFN swaps after 0.37 s, the threshold after 3.5 s.")
     frames += hold(card([("Results", 64, INK, True),
-                         ("Slow creep: TabPFN catches in 0.35 s (threshold 2.14 s, LightGBM 1.01 s), "
-                          "96% of parcels within 1 mm", 30, SUB, False),
+                         ("Slow creep: TabPFN catches in 0.35 s (LightGBM 1.01 s, random forest 1.56 s, "
+                          "threshold 2.14 s), 96% of parcels within 1 mm", 30, SUB, False),
                          ("Mixed faults: 31 of 31 caught, 0 parcels off by more than 5 cm "
                           "(trusting the encoder: 58)", 30, SUB, False)],
                         image=Path("media/results.png")), 9)
     frames += hold(card([("A new arm? 32 logged rows are enough", 56, INK, True),
-                         ("F1 on 3,000 rows from unseen arms: TabPFN 0.976 with 32 rows, LightGBM 0.00, "
-                          "threshold 0.969", 30, SUB, False)],
+                         ("F1 on 3,000 rows from unseen arms with 32 logged rows: TabPFN 0.976, threshold 0.969, "
+                          "LightGBM 0.895, random forest 0.852", 30, SUB, False)],
                         image=Path("media/few_shot.png")), 6)
     frames += hold(card([
         ("Rerun it", 72, INK, True),

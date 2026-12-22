@@ -8,7 +8,7 @@
   "confirm": 2,
   "context": 1024,
   "context_faulty": 410,
-  "seconds": 11.3,
+  "seconds": 15.5,
   "summary": {
     "mode": "lightgbm",
     "episodes": 40,

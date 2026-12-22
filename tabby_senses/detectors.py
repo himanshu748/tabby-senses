@@ -62,17 +62,70 @@ class ResidualThreshold:
 
 
 class LightGBMDetector:
+    """Gradient-boosted trees.
+
+    LightGBM's default of 20 rows per leaf means it cannot split at all on a
+    32-row context (it then calls every row healthy), so the leaf minimum scales
+    with the context: n // 16, between 2 and 20. At 1,024 rows it is the default 20.
+    """
+
     name = "lightgbm"
 
     def __init__(self, seed: int = 0) -> None:
-        import lightgbm as lgb
-
-        self.model = lgb.LGBMClassifier(
-            n_estimators=300, learning_rate=0.05, num_leaves=31, random_state=seed, verbose=-1
-        )
+        self.seed = seed
+        self.model = None
 
     def fit(self, X: np.ndarray, y: np.ndarray) -> "LightGBMDetector":
+        import lightgbm as lgb
+
+        self.min_child_samples = int(min(20, max(2, len(y) // 16)))
+        self.model = lgb.LGBMClassifier(
+            n_estimators=300, learning_rate=0.05, num_leaves=31, random_state=self.seed, verbose=-1,
+            min_child_samples=self.min_child_samples,
+        )
         self.model.fit(X, y, categorical_feature=[JOINT_COL])
+        return self
+
+    def predict_proba(self, X: np.ndarray) -> np.ndarray:
+        return self.model.predict_proba(X)[:, 1]
+
+
+class RandomForestDetector:
+    """Random forest, 500 fully grown trees: a strong default on small tables."""
+
+    name = "random_forest"
+
+    def __init__(self, seed: int = 0) -> None:
+        from sklearn.ensemble import RandomForestClassifier
+
+        self.model = RandomForestClassifier(n_estimators=500, min_samples_leaf=1, n_jobs=-1, random_state=seed)
+
+    def fit(self, X: np.ndarray, y: np.ndarray) -> "RandomForestDetector":
+        self.model.fit(X, y)
+        return self
+
+    def predict_proba(self, X: np.ndarray) -> np.ndarray:
+        return self.model.predict_proba(X)[:, 1]
+
+
+class LogisticDetector:
+    """Standardised logistic regression with the joint one-hot encoded."""
+
+    name = "logistic"
+
+    def __init__(self, seed: int = 0) -> None:
+        from sklearn.compose import ColumnTransformer
+        from sklearn.linear_model import LogisticRegression
+        from sklearn.pipeline import make_pipeline
+        from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+        num = [i for i in range(len(FEATURES)) if i != JOINT_COL]
+        pre = ColumnTransformer([("joint", OneHotEncoder(handle_unknown="ignore"), [JOINT_COL]),
+                                 ("num", StandardScaler(), num)])
+        self.model = make_pipeline(pre, LogisticRegression(C=1.0, max_iter=2000, random_state=seed))
+
+    def fit(self, X: np.ndarray, y: np.ndarray) -> "LogisticDetector":
+        self.model.fit(X, y)
         return self
 
     def predict_proba(self, X: np.ndarray) -> np.ndarray:
