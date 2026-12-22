@@ -248,3 +248,39 @@
 {"op": "predict", "rows": 180, "seconds": 0.355}
 {"op": "predict", "rows": 180, "seconds": 0.334}
 {"op": "predict", "rows": 180, "seconds": 0.333}
+{"op": "fit", "rows": 32, "cols": 14, "seconds": 2.098}
+{"op": "predict", "rows": 3000, "seconds": 1.367}
+{"op": "fit", "rows": 32, "cols": 14, "seconds": 2.095}
+{"op": "predict", "rows": 3000, "seconds": 1.474}
+{"op": "fit", "rows": 32, "cols": 14, "seconds": 2.116}
+{"op": "predict", "rows": 3000, "seconds": 1.357}
+{"op": "fit", "rows": 64, "cols": 14, "seconds": 2.286}
+{"op": "predict", "rows": 3000, "seconds": 12.697}
+{"op": "fit", "rows": 64, "cols": 14, "seconds": 1.119}
+{"op": "predict", "rows": 3000, "seconds": 1.369}
+{"op": "fit", "rows": 64, "cols": 14, "seconds": 2.506}
+{"op": "predict", "rows": 3000, "seconds": 1.403}
+{"op": "fit", "rows": 128, "cols": 14, "seconds": 2.173}
+{"op": "predict", "rows": 3000, "seconds": 0.886}
+{"op": "fit", "rows": 128, "cols": 14, "seconds": 1.155}
+{"op": "predict", "rows": 3000, "seconds": 1.34}
+{"op": "fit", "rows": 128, "cols": 14, "seconds": 2.082}
+{"op": "predict", "rows": 3000, "seconds": 1.45}
+{"op": "fit", "rows": 256, "cols": 14, "seconds": 2.103}
+{"op": "predict", "rows": 3000, "seconds": 0.894}
+{"op": "fit", "rows": 256, "cols": 14, "seconds": 1.164}
+{"op": "predict", "rows": 3000, "seconds": 1.363}
+{"op": "fit", "rows": 256, "cols": 14, "seconds": 2.15}
+{"op": "predict", "rows": 3000, "seconds": 0.842}
+{"op": "fit", "rows": 512, "cols": 14, "seconds": 1.75}
+{"op": "predict", "rows": 3000, "seconds": 0.895}
+{"op": "fit", "rows": 512, "cols": 14, "seconds": 2.215}
+{"op": "predict", "rows": 3000, "seconds": 0.824}
+{"op": "fit", "rows": 512, "cols": 14, "seconds": 2.283}
+{"op": "predict", "rows": 3000, "seconds": 0.744}
+{"op": "fit", "rows": 1024, "cols": 14, "seconds": 2.398}
+{"op": "predict", "rows": 3000, "seconds": 0.85}
+{"op": "fit", "rows": 1024, "cols": 14, "seconds": 1.509}
+{"op": "predict", "rows": 3000, "seconds": 0.887}
+{"op": "fit", "rows": 1024, "cols": 14, "seconds": 1.436}
+{"op": "predict", "rows": 3000, "seconds": 0.737}
