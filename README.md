@@ -8,7 +8,7 @@ Advent of TabPFN-4, Door 17: *Give Tabby Limbs*. A real robot model (the UR5e fr
 
 *Left: the pan encoder freezes at 2.9 s and the arm, trusting it, swings off the shelf. Right: TabPFN swaps that joint to its backup 0.6 s later and keeps placing parcels. The translucent blue "ghost" is where the controller believes the arm is.*
 
-Full explainer video (53 s): [`media/tabby_senses.mp4`](media/tabby_senses.mp4)
+Full explainer video (53 s): [watch it in the browser](https://himanshu748.github.io/tabpfn-workshop/tabby-senses/) or download [`media/tabby_senses.mp4`](media/tabby_senses.mp4)
 
 [![ci](https://github.com/himanshu748/tabby-senses/actions/workflows/ci.yml/badge.svg)](https://github.com/himanshu748/tabby-senses/actions/workflows/ci.yml)
 
